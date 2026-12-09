@@ -13,7 +13,16 @@ export interface SidebarGroup {
 export const SITE_META = {
   brand: 'Anti-PUA',
   title: 'Anti-PUA Skill',
-  description: '对 AI 说清楚，比施压管用。去掉骂人和威胁，把排查步骤留下来。',
+  homeDocumentTitle:
+    'Anti-PUA Skill — 开源 AI Agent Skills（Claude Code / Cursor）',
+  homeOgTitle: 'Anti-PUA Skill — 对 AI 说清楚，比对 AI 施压更有效',
+  description:
+    'Anti-PUA Skill 是一套开源 AI Agent Skills，支持 Claude Code、Cursor 等 40+ 工具。去掉 PUA 骂人和威胁，保留排查清单与非暴力沟通（NVC）。',
+  ogImageUrl: 'https://anti-pua.vercel.app/og-image.png',
+  ogImageAlt:
+    'Anti-PUA Skill — 对 AI 说清楚，比对 AI 施压更有效。开源 AI Agent Skills，支持 Claude Code、Cursor 等 40+ 工具。',
+  keywords:
+    'anti-pua, anti pua skill, agent skills, claude code skill, cursor skill, self-correct, NVC, 非暴力沟通, AI 协作, prompt engineering, vercel-labs/skills',
   url: 'https://anti-pua.vercel.app',
   lang: 'zh-CN',
   license: 'MIT',

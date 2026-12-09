@@ -2,23 +2,69 @@ import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import md3Theme from 'starlight-theme-md3';
+import { SITE_META } from './src/config/site';
 
 export default defineConfig({
-  site: 'https://anti-pua.vercel.app',
+  site: SITE_META.url,
   prefetch: true,
   integrations: [
     starlight({
-      title: 'Anti-PUA',
-      description:
-        '对 AI 说清楚，比施压管用。去掉骂人和威胁，把排查步骤留下来。',
+      title: SITE_META.brand,
+      description: SITE_META.description,
       defaultLocale: 'root',
       locales: {
         root: {
           label: '简体中文',
-          lang: 'zh-CN',
+          lang: SITE_META.lang,
         },
       },
       favicon: '/favicon.svg',
+      head: [
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:width',
+            content: '1200',
+          },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:height',
+            content: '630',
+          },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:type',
+            content: 'image/png',
+          },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'keywords',
+            content: SITE_META.keywords,
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'icon',
+            type: 'image/svg+xml',
+            href: '/favicon.svg',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'apple-touch-icon',
+            sizes: '180x180',
+            href: '/apple-touch-icon.png',
+          },
+        },
+      ],
       social: [
         {
           icon: 'github',
@@ -76,5 +122,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    ssr: {
+      external: ['@resvg/resvg-js'],
+    },
   },
 });

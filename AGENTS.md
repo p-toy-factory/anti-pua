@@ -34,7 +34,7 @@ pnpm run typecheck  # Run Astro & TypeScript checks
 
 ```
 anti-pua/
-├── public/                  # Static assets served at site root (favicon.svg)
+├── public/                  # Static assets served at site root (favicon.svg, apple-touch-icon.png, robots.txt)
 ├── skills/                  # Skill definition files (vercel-labs/skills format)
 │   ├── anti-pua/            # Core skill: PUA detection + immediate 1-line opener + references/
 │   ├── self-correct/        # Failure-loop detection + 5-step / 7-item debugging verification
@@ -48,13 +48,14 @@ anti-pua/
 │   ├── components/          # Astro UI SDK Web Component islands (`@ui-sdk/web`: SignalWorkbench, SkillsShowcase, PatternExplorer, FaqAccordion, CopyCommandButton, SiteToaster) & Starlight overrides (`starlight/Head.astro`, `Search.astro`, `PageTitle.astro`, `Footer.astro`)
 │   ├── config/              # Site metadata & copy links (`site.ts`)
 │   ├── data/                # Landing page SSoT structured copy & scenarios (`home.ts`)
-│   ├── lib/                 # `@ui-sdk/web` clipboard toast helper (`clipboard.ts`) & View Transition tabs binder (`tabs-vt.ts`)
-│   ├── pages/               # Landing page (`index.astro` using Starlight splash template)
+│   ├── lib/                 # `@ui-sdk/web` clipboard toast helper (`clipboard.ts`), View Transition tabs binder (`tabs-vt.ts`), & Satori/Resvg build-time OG generator (`og-image.ts`)
+│   ├── pages/               # Landing page (`index.astro`) & build-time OG PNG endpoints (`og-image.png.ts`, `og/[...slug].png.ts`)
 │   ├── styles/              # Tailwind CSS v4 + `@astrojs/starlight-tailwind` + MD3 Cobalt tokens & View Transitions (`global.css`)
 │   └── content.config.ts    # Starlight Content Collection config (`docsLoader` + `docsSchema`)
 ├── astro.config.mjs         # Astro + Starlight + starlight-theme-md3 + Tailwind Vite + prefetch
 ├── biome.json               # Biome linter/formatter configuration
-└── tsconfig.json            # TypeScript configuration extending astro/tsconfigs/strict
+├── tsconfig.json            # TypeScript configuration extending astro/tsconfigs/strict
+└── vercel.json              # Vercel Astro framework, buildCommand, and outputDirectory config
 ```
 
 ## Code Style

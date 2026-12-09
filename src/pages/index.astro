@@ -16,6 +16,14 @@ import { EVIDENCE_SUMMARY } from '../data/home';
     description: SITE_META.description,
     template: 'splash',
     tableOfContents: false,
+    head: [
+      { tag: 'title', content: SITE_META.homeDocumentTitle },
+      {
+        tag: 'meta',
+        attrs: { property: 'og:title', content: SITE_META.homeOgTitle },
+      },
+      { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+    ],
   }}
   hasSidebar={false}
 >

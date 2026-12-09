@@ -1,10 +1,161 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import StarlightHead from '@astrojs/starlight/components/Head.astro';
+import { SITE_META } from '../../config/site';
+import { FAQ_ITEMS } from '../../data/home';
+import { normalizeDocSlug, SECTION_LABELS } from '../../lib/og-image';
+
+function buildJsonLd(params: {
+  isHome: boolean;
+  pageTitle: string;
+  pageDescription: string;
+  canonicalUrl: string;
+  pathname: string;
+  ogImageUrl: string;
+}): string {
+  const {
+    isHome,
+    pageTitle,
+    pageDescription,
+    canonicalUrl,
+    pathname,
+    ogImageUrl,
+  } = params;
+  const websiteId = `${SITE_META.url}/#website`;
+
+  const graph: Record<string, unknown>[] = isHome
+    ? [
+        {
+          '@type': 'WebSite',
+          '@id': websiteId,
+          url: `${SITE_META.url}/`,
+          name: SITE_META.title,
+          alternateName: [SITE_META.brand, 'anti-pua-skill'],
+          description: SITE_META.description,
+          inLanguage: SITE_META.lang,
+        },
+        {
+          '@type': 'SoftwareSourceCode',
+          name: SITE_META.title,
+          description: SITE_META.description,
+          url: `${SITE_META.url}/`,
+          codeRepository: SITE_META.githubUrl,
+          license: 'https://opensource.org/licenses/MIT',
+          programmingLanguage: 'Markdown',
+          keywords: SITE_META.keywords,
+          image: ogImageUrl,
+          isPartOf: { '@id': websiteId },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: FAQ_ITEMS.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
+            },
+          })),
+        },
+      ]
+    : (() => {
+        const segments = pathname.split('/').filter(Boolean);
+        const sectionKey = segments[0] ?? '';
+        const sectionLabel = SECTION_LABELS[sectionKey];
+        const breadcrumbItems: Record<string, unknown>[] = [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: '首页',
+            item: `${SITE_META.url}/`,
+          },
+        ];
+
+        if (sectionLabel && segments.length > 1) {
+          breadcrumbItems.push({
+            '@type': 'ListItem',
+            position: 2,
+            name: sectionLabel,
+            item:
+              sectionKey === 'skills'
+                ? `${SITE_META.url}/skills/anti-pua/`
+                : `${SITE_META.url}/${sectionKey}/`,
+          });
+        }
+
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: breadcrumbItems.length + 1,
+          name: pageTitle,
+          item: canonicalUrl,
+        });
+
+        return [
+          {
+            '@type': 'TechArticle',
+            headline: pageTitle,
+            description: pageDescription,
+            url: canonicalUrl,
+            inLanguage: SITE_META.lang,
+            image: ogImageUrl,
+            isPartOf: { '@id': websiteId },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: breadcrumbItems,
+          },
+        ];
+      })();
+
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  }).replace(/</g, '\\u003c');
+}
+
+const { entry } = Astro.locals.starlightRoute;
+const pageTitle = entry.data.title;
+const pageDescription = entry.data.description || SITE_META.description;
+const isHome =
+  Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const canonicalUrl = new URL(Astro.url.pathname, SITE_META.url).href;
+const twitterTitle = isHome
+  ? SITE_META.homeOgTitle
+  : `${pageTitle} | ${SITE_META.brand}`;
+const docSlug = isHome ? '' : normalizeDocSlug(entry.id);
+const ogImageUrl =
+  docSlug && docSlug !== '404'
+    ? `${SITE_META.url}/og/${docSlug}.png`
+    : SITE_META.ogImageUrl;
+const ogImageAlt = isHome
+  ? SITE_META.ogImageAlt
+  : `${pageTitle} — ${SITE_META.title}`;
+const jsonLd = buildJsonLd({
+  isHome,
+  pageTitle,
+  pageDescription,
+  canonicalUrl,
+  pathname: Astro.url.pathname,
+  ogImageUrl,
+});
 ---
 
 <StarlightHead {...Astro.props} />
 <ClientRouter />
+
+<meta property="og:image" content={ogImageUrl}>
+<meta property="og:image:alt" content={ogImageAlt}>
+<meta name="twitter:title" content={twitterTitle}>
+<meta name="twitter:description" content={pageDescription}>
+<meta name="twitter:image" content={ogImageUrl}>
+<meta name="twitter:image:alt" content={ogImageAlt}>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  content="#f7f7f5"
+>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0f12">
+<script is:inline type="application/ld+json" set:html={jsonLd} />
 
 <script is:inline>
 (() => {
