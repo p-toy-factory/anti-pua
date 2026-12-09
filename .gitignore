@@ -6,9 +6,14 @@
 # Dist
 node_modules
 dist/
+.astro/
 doc_build/
 
 # IDE
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Agent skills
+.agents/skills/
+.claude/skills/

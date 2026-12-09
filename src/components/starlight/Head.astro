@@ -1,0 +1,27 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import StarlightHead from '@astrojs/starlight/components/Head.astro';
+---
+
+<StarlightHead {...Astro.props} />
+<ClientRouter />
+
+<script is:inline>
+(() => {
+  // Shim removed StarlightThemeProvider global expected by starlight-theme-md3@0.2.3
+  window.StarlightThemeProvider = window.StarlightThemeProvider || {
+    updatePickers: () => {},
+  };
+
+  if (window.__antiPuaThemeSwapReady) {
+    return;
+  }
+  window.__antiPuaThemeSwapReady = true;
+  document.addEventListener('astro:before-swap', (event) => {
+    const theme = document.documentElement.dataset.theme;
+    if (theme === 'light' || theme === 'dark') {
+      event.newDocument.documentElement.dataset.theme = theme;
+    }
+  });
+})();
+</script>

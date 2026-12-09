@@ -1,0 +1,527 @@
+@layer base, starlight, ui-sdk, md3, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss";
+@import "@ui-sdk/core/layer.css";
+
+/* Override MD3 unlayered <style data-starlight-theme-md3="options"> tokens with Cobalt + neutral Ink palette */
+html[data-theme="dark"],
+html[data-theme="dark"] ::backdrop {
+  color-scheme: dark;
+
+  --md-sys-color-primary: #60a5fa;
+  --md-sys-color-on-primary: #090d16;
+  --md-sys-color-primary-container: #172554;
+  --md-sys-color-on-primary-container: #dbeafe;
+  --md-sys-color-secondary: #b4bccb;
+  --md-sys-color-on-secondary: #15181e;
+  --md-sys-color-secondary-container: rgba(96, 165, 250, 0.14);
+  --md-sys-color-on-secondary-container: #93c5fd;
+  --md-sys-color-background: #0d0f12;
+  --md-sys-color-on-background: #f2f4f8;
+  --md-sys-color-surface: #0d0f12;
+  --md-sys-color-surface-dim: #0d0f12;
+  --md-sys-color-surface-container-lowest: #0d0f12;
+  --md-sys-color-surface-container-low: #15181e;
+  --md-sys-color-surface-container: #181c23;
+  --md-sys-color-surface-container-high: #1c2028;
+  --md-sys-color-surface-container-highest: #252a34;
+  --md-sys-color-on-surface: #f2f4f8;
+  --md-sys-color-surface-variant: #252a34;
+  --md-sys-color-on-surface-variant: #b4bccb;
+  --md-sys-color-outline: #96a0b3;
+  --md-sys-color-outline-variant: #252a34;
+  --md-sys-color-inverse-surface: #f2f4f8;
+  --md-sys-color-inverse-on-surface: #15181e;
+  --md-sys-color-inverse-primary: #1d4ed8;
+}
+
+html[data-theme="light"],
+html[data-theme="light"] ::backdrop {
+  color-scheme: light;
+
+  --md-sys-color-primary: #1d4ed8;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #dbeafe;
+  --md-sys-color-on-primary-container: #1e3a8a;
+  --md-sys-color-secondary: #4b5262;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: rgba(29, 78, 216, 0.1);
+  --md-sys-color-on-secondary-container: #1d4ed8;
+  --md-sys-color-background: #f7f7f5;
+  --md-sys-color-on-background: #111318;
+  --md-sys-color-surface: #f7f7f5;
+  --md-sys-color-surface-dim: #e1e2de;
+  --md-sys-color-surface-container-lowest: #f7f7f5;
+  --md-sys-color-surface-container-low: #ffffff;
+  --md-sys-color-surface-container: #efefec;
+  --md-sys-color-surface-container-high: #e8e9e5;
+  --md-sys-color-surface-container-highest: #e1e2de;
+  --md-sys-color-on-surface: #111318;
+  --md-sys-color-surface-variant: #efefec;
+  --md-sys-color-on-surface-variant: #4b5262;
+  --md-sys-color-outline: #5b6374;
+  --md-sys-color-outline-variant: #e1e2de;
+  --md-sys-color-inverse-surface: #111318;
+  --md-sys-color-inverse-on-surface: #f7f7f5;
+  --md-sys-color-inverse-primary: #60a5fa;
+}
+
+/* Re-apply Starlight bridge + semantic design tokens inside @layer utilities
+   so @astrojs/starlight-tailwind defaults do not override MD3 Cobalt tokens. */
+@layer utilities {
+  :root,
+  ::backdrop {
+    --font-sans:
+      "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui,
+      -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+      monospace;
+    --sl-font: var(--font-sans);
+    --sl-font-mono: var(--font-mono);
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+    --bg-canvas: #0d0f12;
+    --bg-surface: #15181e;
+    --bg-subtle: #1c2028;
+
+    --text-primary: #f2f4f8;
+    --text-secondary: #b4bccb;
+    --text-muted: #96a0b3;
+
+    --border-hairline: #252a34;
+    --border-strong: #363d4b;
+
+    --accent: #60a5fa;
+    --accent-fg: #090d16;
+    --accent-soft: rgba(96, 165, 250, 0.12);
+
+    --status-pass: #4ade80;
+    --status-pass-bg: rgba(74, 222, 128, 0.12);
+    --status-absorb: #38bdf8;
+    --status-absorb-bg: rgba(56, 189, 248, 0.12);
+    --status-light: #fbbf24;
+    --status-light-bg: rgba(251, 191, 36, 0.12);
+    --status-firm: #fb7185;
+    --status-firm-bg: rgba(251, 113, 133, 0.12);
+    --status-stop: #9ca3af;
+    --status-stop-bg: rgba(156, 163, 175, 0.12);
+
+    --sl-color-white: var(--md-sys-color-on-surface);
+    --sl-color-gray-1: var(--md-sys-color-on-surface);
+    --sl-color-gray-2: var(--md-sys-color-on-surface-variant);
+    --sl-color-gray-3: var(--md-sys-color-outline);
+    --sl-color-gray-4: var(--md-sys-color-outline);
+    --sl-color-gray-5: var(--md-sys-color-outline-variant);
+    --sl-color-gray-6: var(--md-sys-color-surface-container);
+    --sl-color-gray-7: var(--md-sys-color-surface-container-low);
+    --sl-color-black: var(--md-sys-color-surface);
+    --sl-color-accent-low: var(--md-sys-color-primary-container);
+    --sl-color-accent: var(--md-sys-color-primary);
+    --sl-color-accent-high: var(--md-sys-color-on-primary-container);
+    --sl-color-text: var(--md-sys-color-on-surface-variant);
+    --sl-color-text-accent: var(--md-sys-color-primary);
+    --sl-color-text-invert: var(--md-sys-color-on-primary);
+    --sl-color-bg: var(--md-sys-color-surface-container-lowest);
+    --sl-color-bg-nav: var(--md-sys-color-surface-container);
+    --sl-color-bg-sidebar: var(--md-sys-color-surface-container-low);
+    --sl-color-bg-inline-code: var(--md-sys-color-surface-container-high);
+    --sl-color-bg-accent: var(--md-sys-color-primary);
+    --sl-color-hairline-light: var(--md-sys-color-outline-variant);
+    --sl-color-hairline: var(--md-sys-color-outline-variant);
+  }
+
+  :root[data-theme="light"],
+  [data-theme="light"] ::backdrop {
+    --bg-canvas: #f7f7f5;
+    --bg-surface: #ffffff;
+    --bg-subtle: #efefec;
+
+    --text-primary: #111318;
+    --text-secondary: #4b5262;
+    --text-muted: #5b6374;
+
+    --border-hairline: #e1e2de;
+    --border-strong: #c5c8c2;
+
+    --accent: #1d4ed8;
+    --accent-fg: #ffffff;
+    --accent-soft: rgba(29, 78, 216, 0.08);
+
+    --status-pass: #15803d;
+    --status-pass-bg: rgba(21, 128, 61, 0.09);
+    --status-absorb: #0369a1;
+    --status-absorb-bg: rgba(3, 105, 161, 0.09);
+    --status-light: #b45309;
+    --status-light-bg: rgba(180, 83, 9, 0.09);
+    --status-firm: #be123c;
+    --status-firm-bg: rgba(190, 18, 60, 0.09);
+    --status-stop: #374151;
+    --status-stop-bg: rgba(55, 65, 81, 0.09);
+  }
+
+  :root:not([data-has-sidebar]) {
+    --sl-content-width: 80rem;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  [role="tab"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Tactile press feedback */
+.btn-press {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface:hover {
+    background-color: var(--bg-subtle);
+  }
+  .hover-accent:hover {
+    opacity: 0.92;
+  }
+}
+
+/* Copy command button icon switch via data-copied */
+button[data-copy-command] .copy-icon-done {
+  display: none;
+}
+
+button[data-copy-command][data-copied="true"] .copy-icon-idle {
+  display: none;
+}
+
+button[data-copy-command][data-copied="true"] .copy-icon-done {
+  display: inline-flex;
+}
+
+/* Prevent SSR flash on pre-hidden @ui-sdk/web panels before upgrade */
+:where(ui-tabs-panel, ui-accordion-panel)[hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+
+/* @ui-sdk/web Tabs Indicator */
+.tabs-indicator {
+  position: absolute;
+  left: var(--active-tab-left, 0px);
+  top: var(--active-tab-top, 0px);
+  width: var(--active-tab-width, 0px);
+  height: var(--active-tab-height, 0px);
+  transition:
+    left 220ms var(--ease-out),
+    top 220ms var(--ease-out),
+    width 220ms var(--ease-out),
+    height 220ms var(--ease-out);
+  pointer-events: none;
+}
+
+/* @ui-sdk/web Accordion Panel */
+.accordion-panel {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  transition:
+    height 240ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+.accordion-panel[data-starting-style],
+.accordion-panel[data-ending-style] {
+  height: 0;
+  opacity: 0;
+}
+
+/* @ui-sdk/web Accordion trigger chevron rotation */
+ui-accordion-item[data-open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* @ui-sdk/web Toast styling */
+ui-toast {
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+ui-toast[data-starting-style],
+ui-toast[data-ending-style] {
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.97);
+}
+
+/* Docs readability & overflow containment */
+.sl-markdown-content {
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content td {
+  text-wrap: pretty;
+}
+
+/* Keep Starlight chrome steady during Astro ClientRouter transitions */
+.page > .header {
+  view-transition-name: sl-header;
+}
+
+::view-transition-group(sl-header) {
+  animation: none;
+}
+
+main {
+  view-transition-name: sl-main;
+}
+
+::view-transition-old(sl-main) {
+  animation: 120ms ease-out both anti-pua-fade-out;
+}
+
+::view-transition-new(sl-main) {
+  animation: 160ms var(--ease-out) both anti-pua-fade-in;
+}
+
+@media (min-width: 50rem) {
+  .sidebar-pane {
+    view-transition-name: sl-sidebar;
+  }
+
+  ::view-transition-group(sl-sidebar) {
+    animation: none;
+  }
+
+  ::view-transition-old(sl-sidebar),
+  ::view-transition-new(sl-sidebar) {
+    animation: none;
+  }
+
+  ::view-transition-old(sl-sidebar) {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 72rem) {
+  .right-sidebar {
+    view-transition-name: sl-toc;
+  }
+
+  ::view-transition-group(sl-toc) {
+    animation: none;
+  }
+
+  ::view-transition-old(sl-toc) {
+    animation: 70ms ease-out both anti-pua-fade-out;
+  }
+
+  ::view-transition-new(sl-toc) {
+    animation: 150ms var(--ease-out) 40ms both anti-pua-fade-in;
+  }
+}
+
+/* Isolate tab-resize View Transitions from Starlight page navigation transitions */
+html[data-vt-tab-resize="true"],
+html[data-vt-tab-resize="true"] .page > .header,
+html[data-vt-tab-resize="true"] main,
+html[data-vt-tab-resize="true"] .sidebar-pane,
+html[data-vt-tab-resize="true"] .right-sidebar {
+  view-transition-name: none;
+}
+
+html[data-vt-tab-resize="true"]::view-transition,
+html[data-vt-tab-resize="true"]::view-transition-group(*) {
+  pointer-events: none;
+}
+
+[data-vt-container][data-vt-resizing="true"] {
+  border-color: transparent;
+}
+
+.vt-card-shell:has([data-vt-resizing="true"]) {
+  box-shadow: none;
+}
+
+/* Size-only container morph for tab panels (zero cross-fade flicker) */
+::view-transition-group(vt-workbench),
+::view-transition-group(vt-workbench-footer),
+::view-transition-group(vt-skills),
+::view-transition-group(vt-patterns) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(vt-workbench) {
+  background-color: var(--bg-surface);
+  border-radius: 0 0 1rem 1rem;
+  box-shadow:
+    inset 1px 0 0 var(--border-strong),
+    inset -1px 0 0 var(--border-strong),
+    inset 0 -1px 0 var(--border-strong),
+    0 1px 3px 0 rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1);
+  overflow: clip;
+}
+
+::view-transition-group(vt-patterns) {
+  background-color: var(--bg-surface);
+  border-radius: 0 0 1rem 1rem;
+  box-shadow:
+    inset 1px 0 0 var(--border-hairline),
+    inset -1px 0 0 var(--border-hairline),
+    inset 0 -1px 0 var(--border-hairline);
+  overflow: clip;
+}
+
+::view-transition-group(vt-skills) {
+  background-color: var(--bg-surface);
+  border-radius: 1rem;
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+  overflow: clip;
+}
+
+::view-transition-old(vt-workbench),
+::view-transition-old(vt-workbench-footer),
+::view-transition-old(vt-skills),
+::view-transition-old(vt-patterns) {
+  display: none;
+}
+
+::view-transition-new(vt-workbench),
+::view-transition-new(vt-workbench-footer),
+::view-transition-new(vt-skills),
+::view-transition-new(vt-patterns) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(vt-workbench),
+::view-transition-new(vt-skills),
+::view-transition-new(vt-patterns) {
+  height: 100%;
+  object-fit: none;
+  object-position: top;
+  overflow: clip;
+}
+
+@keyframes anti-pua-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes anti-pua-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Subtle architectural grid for splash hero canvas */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 25%,
+    #000 35%,
+    transparent 100%
+  );
+}
+
+/* Let home splash hero sit cleanly without excessive top ContentPanel padding */
+:root[data-has-hero] .content-panel:has(.anti-pua-splash) {
+  padding-block: 0;
+  border-top: 0;
+}
+
+:root:not([data-has-sidebar]) .content-panel:has(.sl-container:empty) {
+  display: none;
+}
+
+:root:not([data-has-sidebar]) .main-pane .content-panel:has(.anti-pua-splash) {
+  padding-block: 0;
+  border-top: 0;
+}
+
+:root:not([data-has-sidebar])
+  .main-pane
+  .content-panel:has(.anti-pua-splash)
+  > .sl-container
+  > *
+  + * {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+
+  .tabs-indicator,
+  .accordion-panel,
+  ui-toast,
+  .btn-press {
+    transition-duration: 120ms;
+    transition-property: opacity, background-color, border-color, color;
+  }
+
+  .btn-press:active {
+    transform: none;
+  }
+}

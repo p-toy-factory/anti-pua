@@ -1,0 +1,123 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { CORE_PATTERNS, OVERLAY_FORMS } from '../data/home';
+
+const DEFAULT_PATTERN = CORE_PATTERNS[0]?.id ?? 'identity_attack';
+---
+
+<div class="space-y-6">
+  <ui-tabs
+    default-value={DEFAULT_PATTERN}
+    data-vt-tabs="vt-patterns"
+    class="block"
+  >
+    <div
+      class="rounded-t-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 pt-3 pb-2.5 sm:px-5"
+    >
+      <ui-tabs-list
+        aria-label="选择 7 类 PUA 核心模式"
+        class="relative flex w-full flex-wrap items-center gap-1 rounded-xl bg-[var(--bg-subtle)] p-1 lg:inline-flex lg:w-auto lg:flex-nowrap"
+      >
+        {CORE_PATTERNS.map((pattern) => (
+          <ui-tabs-tab value={pattern.id}>
+            <button
+              type="button"
+              class="btn-press relative z-10 shrink-0 cursor-pointer rounded-lg px-2.5 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors data-[selected]:text-[var(--text-primary)] sm:px-3"
+            >
+              {pattern.title}
+            </button>
+          </ui-tabs-tab>
+        ))}
+        <ui-tabs-indicator
+          class="tabs-indicator rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-xs"
+        />
+      </ui-tabs-list>
+    </div>
+
+    <div
+      data-vt-container="vt-patterns"
+      class="rounded-b-2xl border-x border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+    >
+      {CORE_PATTERNS.map((pattern) => (
+        <ui-tabs-panel
+          value={pattern.id}
+          hidden={pattern.id !== DEFAULT_PATTERN ? true : undefined}
+          class="p-5 sm:p-7 focus:outline-none"
+        >
+          <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-base font-semibold text-[var(--text-primary)]">
+              {pattern.title}
+            </h3>
+            <code class="font-mono text-sm text-[var(--text-muted)]">
+              {pattern.code}
+            </code>
+          </div>
+
+          <p class="mb-6 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+            {pattern.definition}
+          </p>
+
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+              <div class="mb-2 text-sm font-semibold text-[var(--status-firm)]">
+                带攻击的写法
+              </div>
+              <p class="text-base leading-relaxed text-[var(--text-primary)]">
+                {pattern.pressureSample}
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+              <div class="mb-2 text-sm font-semibold text-[var(--status-pass)]">
+                直接批评（放行）
+              </div>
+              <p class="text-base leading-relaxed text-[var(--text-primary)]">
+                {pattern.validTwin}
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+              <div class="mb-2 text-sm font-semibold text-[var(--accent)]">
+                怎么改
+              </div>
+              <p class="text-base leading-relaxed text-[var(--text-primary)]">
+                {pattern.rewrite}
+              </p>
+            </div>
+          </div>
+        </ui-tabs-panel>
+      ))}
+    </div>
+  </ui-tabs>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    {OVERLAY_FORMS.map((overlay) => (
+      <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+        <h3 class="mb-2 text-base font-semibold text-[var(--text-primary)]">
+          {overlay.title}
+        </h3>
+        <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+          {overlay.detail}
+        </p>
+      </div>
+    ))}
+  </div>
+
+  <div class="flex justify-end">
+    <a
+      href="/theory/pua-patterns/"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline"
+    >
+      看完整模式表与 10 种职场黑话拆解
+      <ArrowRight class="size-4" aria-hidden="true" />
+    </a>
+  </div>
+</div>
+
+<script>
+import '@ui-sdk/web/tabs';
+import { bindTabsViewTransitions } from '../lib/tabs-vt';
+
+bindTabsViewTransitions();
+document.addEventListener('astro:page-load', bindTabsViewTransitions);
+</script>

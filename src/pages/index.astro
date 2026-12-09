@@ -1,0 +1,274 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { ArrowRight, Check } from '@lucide/astro';
+import CopyCommandButton from '../components/CopyCommandButton.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import PatternExplorer from '../components/PatternExplorer.astro';
+import SignalWorkbench from '../components/SignalWorkbench.astro';
+import SkillsShowcase from '../components/SkillsShowcase.astro';
+import { SITE_META } from '../config/site';
+import { EVIDENCE_SUMMARY } from '../data/home';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: SITE_META.title,
+    description: SITE_META.description,
+    template: 'splash',
+    tableOfContents: false,
+  }}
+  hasSidebar={false}
+>
+  <div class="anti-pua-splash not-content">
+    <!-- Hero + Immediate Wide Interactive Stage -->
+    <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <div
+        aria-hidden="true"
+        class="hero-grid-bg pointer-events-none absolute inset-0 -z-10 opacity-75"
+      ></div>
+
+      <div class="mx-auto max-w-4xl text-center">
+        <h1
+          class="text-balance text-[clamp(2.35rem,5.8vw,4.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)]"
+        >
+          对 AI 说清楚，比对 AI 施压更有效
+        </h1>
+
+        <p
+          class="mx-auto mt-5 max-w-2xl text-balance text-base leading-relaxed text-[var(--text-secondary)]"
+        >
+          去掉骂人和威胁，把排查步骤留下来。开源 Agent Skills，支持 Claude
+          Code、Cursor 等 40+ 工具。
+        </p>
+
+        <div
+          class="mt-8 flex min-w-0 flex-wrap items-center justify-center gap-3"
+        >
+          <a
+            href="/guide/"
+            class="btn-press inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] hover-accent"
+          >
+            快速开始
+            <ArrowRight class="size-4" aria-hidden="true" />
+          </a>
+
+          <CopyCommandButton
+            command={SITE_META.installAllCmd}
+            toastMessage="已复制全部 Skill 安装命令"
+          />
+        </div>
+      </div>
+
+      <div class="mt-12 sm:mt-16">
+        <SignalWorkbench />
+      </div>
+    </section>
+
+    <!-- 4 Core Skills Showcase -->
+    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-24">
+      <div class="mb-10 max-w-2xl space-y-3">
+        <h2
+          class="text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
+        >
+          4 个 Skill
+        </h2>
+        <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+          前两个自动运行，后两个用命令手动调用，平时不占上下文。
+        </p>
+      </div>
+
+      <SkillsShowcase />
+    </section>
+
+    <!-- 7 Core Patterns & Valid Twins Explorer -->
+    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-24">
+      <div class="mb-10 max-w-2xl space-y-3">
+        <h2
+          class="text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
+        >
+          哪些算施压，哪些只是严格
+        </h2>
+        <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+          看批评指向什么，不按关键词一刀切。针对代码、日志、规范或期限，语气再冲也直接干活。
+        </p>
+      </div>
+
+      <PatternExplorer />
+    </section>
+
+    <!-- Honest Evidence & Design Boundaries -->
+    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-24">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-5">
+          <div class="space-y-3">
+            <h2
+              class="text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
+            >
+              哪些有依据，哪些还是猜想
+            </h2>
+            <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+              模型没有情绪，不会觉得委屈。这里只看两件能观察到的事：输出质量有没有变差，人会不会养成坏习惯。
+            </p>
+          </div>
+
+          <ul class="space-y-3">
+            <li
+              class="flex items-start gap-2.5 text-base leading-relaxed text-[var(--text-secondary)]"
+            >
+              <Check
+                class="mt-1 size-4 shrink-0 text-[var(--accent)]"
+                aria-hidden="true"
+              />
+              <span>
+                <strong class="font-semibold text-[var(--text-primary)]"
+                  >严厉不等同于施压：</strong
+                >
+                针对代码、日志、规范或期限的硬批评直接放行，不弹任何提示。
+              </span>
+            </li>
+            <li
+              class="flex items-start gap-2.5 text-base leading-relaxed text-[var(--text-secondary)]"
+            >
+              <Check
+                class="mt-1 size-4 shrink-0 text-[var(--accent)]"
+                aria-hidden="true"
+              />
+              <span>
+                <strong class="font-semibold text-[var(--text-primary)]"
+                  >绝不拒绝合理工作：</strong
+                >
+                不管用户怎么说话，先把正事接住做完。
+              </span>
+            </li>
+            <li
+              class="flex items-start gap-2.5 text-base leading-relaxed text-[var(--text-secondary)]"
+            >
+              <Check
+                class="mt-1 size-4 shrink-0 text-[var(--accent)]"
+                aria-hidden="true"
+              />
+              <span>
+                <strong class="font-semibold text-[var(--text-primary)]"
+                  >随时静音与急停：</strong
+                >
+                要求关闭时只回「已关闭。」然后干活。遇到线上故障纯静默。
+              </span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap gap-5 pt-2 text-sm font-medium">
+            <a
+              href="/theory/"
+              class="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
+            >
+              看理论概述
+              <ArrowRight class="size-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="/theory/evidence/"
+              class="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
+            >
+              看证据分级和已知局限
+              <ArrowRight class="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div
+            class="overflow-x-auto rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+          >
+            <table class="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr
+                  class="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]"
+                >
+                  <th
+                    class="px-4 py-3 font-semibold text-[var(--text-primary)]"
+                  >
+                    主张
+                  </th>
+                  <th
+                    class="px-4 py-3 font-semibold text-[var(--text-primary)]"
+                  >
+                    依据与范围
+                  </th>
+                  <th
+                    class="whitespace-nowrap px-4 py-3 font-semibold text-[var(--text-primary)]"
+                  >
+                    证据强度
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-hairline)]">
+                {EVIDENCE_SUMMARY.map((row) => (
+                  <tr>
+                    <td class="px-4 py-3.5 align-top font-medium text-[var(--text-primary)] text-pretty">
+                      {row.claim}
+                    </td>
+                    <td class="px-4 py-3.5 align-top text-[var(--text-secondary)] text-pretty">
+                      {row.source}
+                    </td>
+                    <td class="whitespace-nowrap px-4 py-3.5 align-top font-medium text-[var(--accent)]">
+                      {row.grade}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Direct Install Closing Band -->
+    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-24">
+      <div class="mx-auto max-w-4xl">
+        <div class="mb-8">
+          <h2
+            class="text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
+          >
+            常见问题
+          </h2>
+        </div>
+
+        <FaqAccordion />
+
+        <div
+          class="mt-14 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8"
+        >
+          <div
+            class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div class="space-y-2">
+              <h2
+                class="text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
+              >
+                只想装自动排查？
+              </h2>
+              <p class="text-base text-[var(--text-secondary)]">
+                如果只要 5 步排查和 7 项检查清单，可以只装 self-correct。
+              </p>
+            </div>
+
+            <div
+              class="flex min-w-0 max-w-full flex-col items-start gap-3 sm:items-end"
+            >
+              <CopyCommandButton
+                command={SITE_META.installSelfCorrectCmd}
+                toastMessage="已复制 self-correct 安装命令"
+              />
+              <a
+                href="/skills/self-correct/"
+                class="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] hover:underline"
+              >
+                看 self-correct 文档
+                <ArrowRight class="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</StarlightPage>

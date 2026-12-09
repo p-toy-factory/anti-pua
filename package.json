@@ -4,23 +4,30 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "rspress build",
-    "check": "biome check --write",
-    "dev": "rspress dev",
+    "build": "astro build",
+    "check": "biome check",
+    "dev": "astro dev",
+    "fix": "biome check --write",
     "format": "biome format --write",
-    "preview": "rspress preview"
+    "preview": "astro preview",
+    "typecheck": "astro check"
   },
   "dependencies": {
-    "@rspress/core": "^2.0.3"
+    "@astrojs/starlight": "^0.43.2",
+    "@astrojs/starlight-tailwind": "^5.0.0",
+    "@lucide/astro": "^1.89.0",
+    "@pagefind/default-ui": "^1.6.0",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/web": "0.1.0-beta.23",
+    "astro": "^7.4.14",
+    "starlight-theme-md3": "^0.2.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.14",
-    "@tailwindcss/postcss": "^4.2.1",
-    "@types/node": "^22.8.1",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "tailwindcss": "^4.2.1"
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   }
 }

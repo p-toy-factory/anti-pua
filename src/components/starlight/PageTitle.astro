@@ -1,0 +1,8 @@
+---
+import StarlightPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+
+const isHome =
+  Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+---
+
+{!isHome && <StarlightPageTitle />}

@@ -1,0 +1,49 @@
+---
+import StarlightFooter from '@astrojs/starlight/components/Footer.astro';
+import { ArrowUpRight } from '@lucide/astro';
+import { SITE_META } from '../../config/site';
+import SiteToaster from '../SiteToaster.astro';
+
+const isHome =
+  Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+---
+
+<StarlightFooter />
+
+<div
+  class="not-content mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-6 text-sm text-[var(--text-muted)]"
+>
+  <span class="text-pretty">
+    Alpha 版，文档多由 AI 生成，欢迎提 Issue 纠偏 · {SITE_META.license} License
+  </span>
+  <div class="flex items-center gap-5">
+    {isHome && (
+      <a
+        href="/guide/"
+        class="transition-colors hover:text-[var(--text-primary)]"
+      >
+        快速开始
+      </a>
+    )}
+    <a
+      href={SITE_META.githubUrl}
+      target="_blank"
+      rel="noreferrer"
+      class="inline-flex items-center gap-1 transition-colors hover:text-[var(--text-primary)]"
+    >
+      GitHub
+      <ArrowUpRight class="size-3.5" aria-hidden="true" />
+    </a>
+    <a
+      href={SITE_META.issuesUrl}
+      target="_blank"
+      rel="noreferrer"
+      class="inline-flex items-center gap-1 transition-colors hover:text-[var(--text-primary)]"
+    >
+      反馈 Issues
+      <ArrowUpRight class="size-3.5" aria-hidden="true" />
+    </a>
+  </div>
+</div>
+
+<SiteToaster />

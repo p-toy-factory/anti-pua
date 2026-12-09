@@ -1,0 +1,99 @@
+---
+import { Check, Copy } from '@lucide/astro';
+
+interface Props {
+  command: string;
+  toastMessage?: string;
+  compact?: boolean;
+  class?: string;
+}
+
+const {
+  command,
+  toastMessage = '已复制安装命令',
+  compact = false,
+  class: className = '',
+} = Astro.props;
+---
+
+<button
+  type="button"
+  data-copy-command={command}
+  data-toast-message={toastMessage}
+  aria-label={`复制命令：${command}`}
+  class={`btn-press inline-flex max-w-full min-w-0 items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-left font-mono text-sm text-[var(--text-primary)] hover-surface cursor-pointer ${className}`}
+>
+  <span class="min-w-0 truncate select-all">{command}</span>
+  <span
+    class="inline-flex shrink-0 items-center justify-center rounded-md bg-[var(--bg-subtle)] p-1 text-[var(--text-secondary)]"
+  >
+    <span class="copy-icon-idle inline-flex" aria-hidden="true">
+      <Copy class="size-3.5" />
+    </span>
+    <span class="copy-icon-done" aria-hidden="true">
+      <Check class="size-3.5 text-[var(--status-pass)]" />
+    </span>
+  </span>
+  {!compact && (
+    <span class="sr-only" data-copy-sr>
+      复制
+    </span>
+  )}
+</button>
+
+<script>
+import { copyTextWithToast } from '../lib/clipboard';
+
+declare global {
+  interface Window {
+    __antiPuaCopyBound?: boolean;
+  }
+}
+
+const timers = new WeakMap<HTMLElement, number>();
+
+if (!window.__antiPuaCopyBound) {
+  window.__antiPuaCopyBound = true;
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) {
+      return;
+    }
+    const button = target.closest<HTMLButtonElement>(
+      'button[data-copy-command]',
+    );
+    if (!button) {
+      return;
+    }
+    const command = button.dataset.copyCommand;
+    if (!command) {
+      return;
+    }
+    const toastMessage = button.dataset.toastMessage ?? '已复制安装命令';
+    void copyTextWithToast(command, toastMessage).then((ok) => {
+      if (!ok) {
+        return;
+      }
+      button.dataset.copied = 'true';
+      const sr = button.querySelector('[data-copy-sr]');
+      if (sr) {
+        sr.textContent = '已复制';
+      }
+      const prevTimer = timers.get(button);
+      if (prevTimer) {
+        window.clearTimeout(prevTimer);
+      }
+      timers.set(
+        button,
+        window.setTimeout(() => {
+          delete button.dataset.copied;
+          if (sr) {
+            sr.textContent = '复制';
+          }
+          timers.delete(button);
+        }, 1800),
+      );
+    });
+  });
+}
+</script>

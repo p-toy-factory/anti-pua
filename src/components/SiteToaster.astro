@@ -1,0 +1,36 @@
+---
+import { X } from '@lucide/astro';
+---
+
+<ui-toast-region
+  side="bottom"
+  align="end"
+  aria-label="操作提示"
+  class="pointer-events-none fixed right-4 bottom-4 z-[70] w-[min(22rem,calc(100vw-2rem))]"
+>
+  <template>
+    <ui-toast
+      class="pointer-events-auto flex items-center justify-between gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 text-sm text-[var(--text-primary)] shadow-lg"
+    >
+      <div class="min-w-0 flex-1">
+        <ui-toast-title class="font-medium text-pretty"></ui-toast-title>
+        <ui-toast-description
+          class="text-xs text-[var(--text-secondary)]"
+        ></ui-toast-description>
+      </div>
+      <ui-toast-close>
+        <button
+          type="button"
+          aria-label="关闭提示"
+          class="btn-press inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[var(--text-muted)] hover-surface"
+        >
+          <X class="size-3.5" aria-hidden="true" />
+        </button>
+      </ui-toast-close>
+    </ui-toast>
+  </template>
+</ui-toast-region>
+
+<script>
+import '@ui-sdk/web/toast';
+</script>
