@@ -6,11 +6,7 @@ const DEFAULT_PATTERN = CORE_PATTERNS[0]?.id ?? 'identity_attack';
 ---
 
 <div class="space-y-6">
-  <ui-tabs
-    default-value={DEFAULT_PATTERN}
-    data-vt-tabs="vt-patterns"
-    class="block"
-  >
+  <ui-tabs default-value={DEFAULT_PATTERN} data-resize-tabs class="block">
     <div
       class="rounded-t-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 pt-3 pb-2.5 sm:px-5"
     >
@@ -35,7 +31,7 @@ const DEFAULT_PATTERN = CORE_PATTERNS[0]?.id ?? 'identity_attack';
     </div>
 
     <div
-      data-vt-container="vt-patterns"
+      data-resize-panel-container
       class="rounded-b-2xl border-x border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]"
     >
       {CORE_PATTERNS.map((pattern) => (
@@ -116,8 +112,8 @@ const DEFAULT_PATTERN = CORE_PATTERNS[0]?.id ?? 'identity_attack';
 
 <script>
 import '@ui-sdk/web/tabs';
-import { bindTabsViewTransitions } from '../lib/tabs-vt';
+import { bindTabsResize } from '../lib/tabs-resize';
 
-bindTabsViewTransitions();
-document.addEventListener('astro:page-load', bindTabsViewTransitions);
+bindTabsResize();
+document.addEventListener('astro:page-load', bindTabsResize);
 </script>

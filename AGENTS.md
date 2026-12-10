@@ -47,7 +47,7 @@ anti-pua/
 │   ├── components/          # Astro UI SDK Web Component islands (`@ui-sdk/web`: SignalWorkbench, SkillsShowcase, PatternExplorer, FaqAccordion, CopyCommandButton, SiteToaster) & Starlight overrides (`starlight/Head.astro`, `Search.astro`, `PageTitle.astro`, `Footer.astro`)
 │   ├── config/              # Site metadata & copy links (`site.ts`)
 │   ├── data/                # Landing page SSoT structured copy & scenarios (`home.ts`)
-│   ├── lib/                 # `@ui-sdk/web` clipboard toast helper (`clipboard.ts`), View Transition tabs binder (`tabs-vt.ts`), & Satori/Resvg build-time OG generator (`og-image.ts`)
+│   ├── lib/                 # `@ui-sdk/web` clipboard toast helper (`clipboard.ts`), tabs container height resize helper (`tabs-resize.ts`), & Satori/Resvg build-time OG generator (`og-image.ts`)
 │   ├── pages/               # Landing page (`index.astro`) & build-time OG PNG endpoints (`og-image.png.ts`, `og/[...slug].png.ts`)
 │   ├── styles/              # Tailwind CSS v4 + `@astrojs/starlight-tailwind` + MD3 Cobalt tokens & View Transitions (`global.css`)
 │   └── content.config.ts    # Starlight Content Collection config (`docsLoader` + `docsSchema`)

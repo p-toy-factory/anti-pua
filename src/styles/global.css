@@ -252,6 +252,11 @@ button[data-copy-command][data-copied="true"] .copy-icon-done {
   display: none;
 }
 
+/* Hide exiting tab panels immediately so child hover transitions cannot stack two panels */
+ui-tabs-panel[data-ending-style] {
+  display: none;
+}
+
 /* @ui-sdk/web Tabs Indicator */
 .tabs-indicator {
   position: absolute;
@@ -365,90 +370,6 @@ main {
   ::view-transition-new(sl-toc) {
     animation: 150ms var(--ease-out) 40ms both anti-pua-fade-in;
   }
-}
-
-/* Isolate tab-resize View Transitions from Starlight page navigation transitions */
-html[data-vt-tab-resize="true"],
-html[data-vt-tab-resize="true"] .page > .header,
-html[data-vt-tab-resize="true"] main,
-html[data-vt-tab-resize="true"] .sidebar-pane,
-html[data-vt-tab-resize="true"] .right-sidebar {
-  view-transition-name: none;
-}
-
-html[data-vt-tab-resize="true"]::view-transition,
-html[data-vt-tab-resize="true"]::view-transition-group(*) {
-  pointer-events: none;
-}
-
-[data-vt-container][data-vt-resizing="true"] {
-  border-color: transparent;
-}
-
-.vt-card-shell:has([data-vt-resizing="true"]) {
-  box-shadow: none;
-}
-
-/* Size-only container morph for tab panels (zero cross-fade flicker) */
-::view-transition-group(vt-workbench),
-::view-transition-group(vt-workbench-footer),
-::view-transition-group(vt-skills),
-::view-transition-group(vt-patterns) {
-  animation-duration: 200ms;
-  animation-timing-function: var(--ease-out);
-}
-
-::view-transition-group(vt-workbench) {
-  background-color: var(--bg-surface);
-  border-radius: 0 0 1rem 1rem;
-  box-shadow:
-    inset 1px 0 0 var(--border-strong),
-    inset -1px 0 0 var(--border-strong),
-    inset 0 -1px 0 var(--border-strong),
-    0 1px 3px 0 rgb(0 0 0 / 0.1),
-    0 1px 2px -1px rgb(0 0 0 / 0.1);
-  overflow: clip;
-}
-
-::view-transition-group(vt-patterns) {
-  background-color: var(--bg-surface);
-  border-radius: 0 0 1rem 1rem;
-  box-shadow:
-    inset 1px 0 0 var(--border-hairline),
-    inset -1px 0 0 var(--border-hairline),
-    inset 0 -1px 0 var(--border-hairline);
-  overflow: clip;
-}
-
-::view-transition-group(vt-skills) {
-  background-color: var(--bg-surface);
-  border-radius: 1rem;
-  box-shadow: inset 0 0 0 1px var(--border-hairline);
-  overflow: clip;
-}
-
-::view-transition-old(vt-workbench),
-::view-transition-old(vt-workbench-footer),
-::view-transition-old(vt-skills),
-::view-transition-old(vt-patterns) {
-  display: none;
-}
-
-::view-transition-new(vt-workbench),
-::view-transition-new(vt-workbench-footer),
-::view-transition-new(vt-skills),
-::view-transition-new(vt-patterns) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-new(vt-workbench),
-::view-transition-new(vt-skills),
-::view-transition-new(vt-patterns) {
-  height: 100%;
-  object-fit: none;
-  object-position: top;
-  overflow: clip;
 }
 
 @keyframes anti-pua-fade-out {
