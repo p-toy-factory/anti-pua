@@ -46,10 +46,6 @@ pnpm run typecheck  # Astro & TypeScript 类型检查
 pnpm run build      # 构建生产版本（输出到 dist/）
 ```
 
-## Alpha 声明
-
-当前为 **Alpha 版本**，大多数内容由 AI 生成，欢迎提 Issue 或 PR 参与改进。
-
 ## License
 
 MIT

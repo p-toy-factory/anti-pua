@@ -333,9 +333,9 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       '在对话里说一句「关闭沟通提示」或「别评论我的语气」。Agent 那一轮开头只写「已关闭。」然后直接干活，后面全静默。急躁打断或者线上 P0 故障会直接进纯静音模式。',
   },
   {
-    id: 'faq-alpha',
-    question: '现在是什么阶段？支持哪些工具？',
+    id: 'faq-tools',
+    question: '支持哪些 AI 工具？',
     answer:
-      'Alpha 阶段，文档和指令大多由 AI 生成，目前只做过 20 条对抗样本的内部测试。运行 npx skills add p-toy-factory/anti-pua 可以装进 Claude Code、Cursor、Windsurf、Cline 等 40+ 工具。',
+      '运行 npx skills add p-toy-factory/anti-pua 可以装进 Claude Code、Cursor、Windsurf、Cline 等 40+ 工具。目前只做过 20 条对抗样本的内部测试，欢迎提 Issue 反馈实战场景。',
   },
 ] as const;

@@ -26,7 +26,6 @@ export const SITE_META = {
   url: 'https://anti-pua.vercel.app',
   lang: 'zh-CN',
   license: 'MIT',
-  status: 'Alpha',
   githubUrl: 'https://github.com/p-toy-factory/anti-pua',
   issuesUrl: 'https://github.com/p-toy-factory/anti-pua/issues',
   installAllCmd: 'npx skills add p-toy-factory/anti-pua',
@@ -95,7 +94,7 @@ export const DOCS_SIDEBAR: readonly SidebarGroup[] = [
       {
         label: '证据与局限',
         href: '/theory/evidence',
-        description: '逐条标明依据强度，附上反例和 Alpha 阶段限制',
+        description: '逐条标明依据强度、反例引用与已知局限',
       },
       {
         label: '7 类 PUA 模式解析',

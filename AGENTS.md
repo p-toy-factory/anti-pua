@@ -3,7 +3,6 @@
 Educational documentation site + AI agent skill definitions that replace PUA (Pick-Up Artist-style manipulation) communication patterns with healthy alternatives based on NVC (Nonviolent Communication) and Self-Determination Theory.
 
 - **Live site**: https://anti-pua.vercel.app/
-- **Status**: Alpha (most content is AI-generated; community contributions welcome)
 - **Content language**: Chinese (中文)
 - **License**: MIT
 
