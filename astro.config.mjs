@@ -73,8 +73,7 @@ export default defineConfig({
         },
       ],
       editLink: {
-        baseUrl:
-          'https://github.com/p-toy-factory/anti-pua/edit/main/src/content/docs/',
+        baseUrl: 'https://github.com/p-toy-factory/anti-pua/edit/main/',
       },
       sidebar: [
         {

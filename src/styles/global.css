@@ -4,6 +4,30 @@
 @import "tailwindcss";
 @import "@ui-sdk/core/layer.css";
 
+/* Match @ui-sdk/web runtime display rules before module hydration to prevent CLS */
+@layer ui-sdk {
+  :where(
+    ui-tabs,
+    ui-tabs-list,
+    ui-tabs-indicator,
+    ui-tabs-panel,
+    ui-accordion,
+    ui-accordion-item,
+    ui-accordion-header,
+    ui-accordion-panel,
+    ui-toast-region,
+    ui-toast,
+    ui-toast-title,
+    ui-toast-description
+  ) {
+    display: block;
+  }
+
+  :where(ui-tabs-tab, ui-accordion-trigger, ui-toast-action, ui-toast-close) {
+    display: contents;
+  }
+}
+
 /* Override MD3 unlayered <style data-starlight-theme-md3="options"> tokens with Cobalt + neutral Ink palette */
 html[data-theme="dark"],
 html[data-theme="dark"] ::backdrop {
@@ -264,12 +288,39 @@ ui-tabs-panel[data-ending-style] {
   top: var(--active-tab-top, 0px);
   width: var(--active-tab-width, 0px);
   height: var(--active-tab-height, 0px);
+  pointer-events: none;
+}
+
+.tabs-indicator:not([data-visible]) {
+  opacity: 0;
+}
+
+ui-tabs[data-indicator-ready="true"] .tabs-indicator {
   transition:
     left 220ms var(--ease-out),
     top 220ms var(--ease-out),
     width 220ms var(--ease-out),
     height 220ms var(--ease-out);
-  pointer-events: none;
+}
+
+/* Seamless pre-hydration active pill before indicator measures (zero layout shift via inset shadow) */
+ui-tabs-list:has(> .tabs-indicator:not([data-visible]))
+  > ui-tabs-tab:first-of-type
+  > button {
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--border-hairline),
+    0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+ui-tabs-list[data-indicator-variant="subtle"]:has(
+    > .tabs-indicator:not([data-visible])
+  )
+  > ui-tabs-tab:first-of-type
+  > button {
+  background-color: var(--bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
 /* @ui-sdk/web Accordion Panel */
@@ -305,16 +356,66 @@ ui-toast[data-ending-style] {
   transform: translateY(0.5rem) scale(0.97);
 }
 
-/* Docs readability & overflow containment */
+/* Match active TOC first item before starlight-toc hydrates in requestIdleCallback */
+starlight-toc:not(:has(a[aria-current="true"])) ul > li:first-child > a {
+  color: var(--md3-comp-toc-link-active-label-color);
+  font-weight: 500;
+}
+
+/* Docs readability, prose list markers, table legibility & overflow containment */
 .sl-markdown-content {
   overflow-wrap: break-word;
 }
 
-.sl-markdown-content td {
+.sl-markdown-content ul:not(:where(.not-content *)) {
+  list-style-type: disc;
+}
+
+.sl-markdown-content ul ul:not(:where(.not-content *)) {
+  list-style-type: circle;
+}
+
+.sl-markdown-content ol:not(:where(.not-content *)) {
+  list-style-type: decimal;
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+  white-space: nowrap;
+  text-align: start;
+}
+
+.sl-markdown-content td:not(:where(.not-content *)) {
+  vertical-align: top;
   text-wrap: pretty;
 }
 
-/* Keep Starlight chrome steady during Astro ClientRouter transitions */
+.sl-markdown-content td code:not(:where(.not-content *)),
+.sl-markdown-content td:first-child > a:only-child:not(:where(.not-content *)) {
+  white-space: nowrap;
+}
+
+@media (max-width: 49.999rem) {
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Keep Starlight chrome steady during Astro ClientRouter transitions without ghosting */
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  opacity: 0;
+}
+
 .page > .header {
   view-transition-name: sl-header;
 }
@@ -323,16 +424,40 @@ ui-toast[data-ending-style] {
   animation: none;
 }
 
-main {
+::view-transition-old(sl-header),
+::view-transition-new(sl-header) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(sl-header) {
+  opacity: 0;
+}
+
+html:not([data-has-sidebar]) main {
+  view-transition-name: sl-splash;
+}
+
+html[data-has-sidebar] main {
   view-transition-name: sl-main;
 }
 
-::view-transition-old(sl-main) {
-  animation: 120ms ease-out both anti-pua-fade-out;
+::view-transition-group(sl-splash),
+::view-transition-group(sl-main) {
+  animation: none;
 }
 
+::view-transition-old(sl-splash),
+::view-transition-old(sl-main),
+::view-transition-new(sl-splash),
 ::view-transition-new(sl-main) {
-  animation: 160ms var(--ease-out) both anti-pua-fade-in;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(sl-splash),
+::view-transition-old(sl-main) {
+  opacity: 0;
 }
 
 @media (min-width: 50rem) {
@@ -347,6 +472,7 @@ main {
   ::view-transition-old(sl-sidebar),
   ::view-transition-new(sl-sidebar) {
     animation: none;
+    mix-blend-mode: normal;
   }
 
   ::view-transition-old(sl-sidebar) {
@@ -363,21 +489,33 @@ main {
     animation: none;
   }
 
-  ::view-transition-old(sl-toc) {
-    animation: 70ms ease-out both anti-pua-fade-out;
+  ::view-transition-old(sl-toc),
+  ::view-transition-new(sl-toc) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 
-  ::view-transition-new(sl-toc) {
-    animation: 150ms var(--ease-out) 40ms both anti-pua-fade-in;
+  ::view-transition-old(sl-toc) {
+    opacity: 0;
   }
 }
 
-@keyframes anti-pua-fade-out {
-  from {
-    opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(sl-splash),
+  ::view-transition-new(sl-main) {
+    animation: 150ms var(--ease-out) both anti-pua-fade-in;
   }
-  to {
-    opacity: 0;
+
+  @media (min-width: 50rem) {
+    ::view-transition-new(sl-sidebar):only-child {
+      animation: 150ms var(--ease-out) both anti-pua-fade-in;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    ::view-transition-new(sl-toc) {
+      animation: 150ms var(--ease-out) both anti-pua-fade-in;
+    }
   }
 }
 
@@ -434,7 +572,7 @@ main {
     animation: none;
   }
 
-  .tabs-indicator,
+  ui-tabs[data-indicator-ready="true"] .tabs-indicator,
   .accordion-panel,
   ui-toast,
   .btn-press {

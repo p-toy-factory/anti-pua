@@ -17,11 +17,75 @@ const cancelAllResizes = (): void => {
   });
 };
 
+const armIndicatorTransition = (tabsEl: UiTabsElement): void => {
+  if (tabsEl.dataset.indicatorReady === 'true') {
+    return;
+  }
+
+  const indicatorEl = tabsEl.querySelector<HTMLElement>('ui-tabs-indicator');
+  if (!indicatorEl) {
+    return;
+  }
+
+  let observer: MutationObserver | null = null;
+  let outerFrameId: number | null = null;
+  let innerFrameId: number | null = null;
+
+  const cleanup = (): void => {
+    observer?.disconnect();
+    observer = null;
+    if (outerFrameId !== null) {
+      window.cancelAnimationFrame(outerFrameId);
+      outerFrameId = null;
+    }
+    if (innerFrameId !== null) {
+      window.cancelAnimationFrame(innerFrameId);
+      innerFrameId = null;
+    }
+    activeResizes.delete(cleanup);
+  };
+
+  activeResizes.add(cleanup);
+
+  const markReady = (): void => {
+    outerFrameId = window.requestAnimationFrame(() => {
+      outerFrameId = null;
+      innerFrameId = window.requestAnimationFrame(() => {
+        innerFrameId = null;
+        if (tabsEl.isConnected && indicatorEl.hasAttribute('data-visible')) {
+          tabsEl.dataset.indicatorReady = 'true';
+        }
+        cleanup();
+      });
+    });
+  };
+
+  if (indicatorEl.hasAttribute('data-visible')) {
+    markReady();
+    return;
+  }
+
+  observer = new MutationObserver(() => {
+    if (!indicatorEl.hasAttribute('data-visible')) {
+      return;
+    }
+    observer?.disconnect();
+    observer = null;
+    markReady();
+  });
+
+  observer.observe(indicatorEl, {
+    attributes: true,
+    attributeFilter: ['data-visible'],
+  });
+};
+
 const bindSingleTabsElement = (tabsEl: UiTabsElement): void => {
   if (tabsEl.dataset.resizeBound === 'true') {
     return;
   }
   tabsEl.dataset.resizeBound = 'true';
+  armIndicatorTransition(tabsEl);
 
   const containerEl = tabsEl.querySelector<HTMLElement>(
     '[data-resize-panel-container]',
