@@ -13,22 +13,23 @@ export interface SidebarGroup {
 export const SITE_META = {
   brand: 'Anti-PUA',
   title: 'Anti-PUA Skill',
-  homeDocumentTitle:
-    'Anti-PUA Skill — 开源 AI Agent Skills（Claude Code / Cursor）',
-  homeOgTitle: 'Anti-PUA Skill — 对 AI 说清楚，比对 AI 施压更有效',
+  homeDocumentTitle: 'Anti-PUA Skill — 别让群里的人，把你的 Agent 骂傻了',
+  homeOgTitle: 'Anti-PUA Skill — 别让群里的人，把你的 Agent 骂傻了',
   description:
-    'Anti-PUA Skill 是一套开源 AI Agent Skills，支持 Claude Code、Cursor 等 40+ 工具。去掉 PUA 骂人和威胁，保留排查清单与非暴力沟通（NVC）。',
+    '开源 Agent Skills，支持 Hermes、DSH、OpenClaw、Memoh、Codex、Antigravity、Cursor 等主流工具。被怼稳得住，淡淡顶回去并顺手示范怎么直说，不瞎编、少烧 token。',
   ogImageUrl: 'https://anti-pua.vercel.app/og-image.png',
   ogImageAlt:
-    'Anti-PUA Skill — 对 AI 说清楚，比对 AI 施压更有效。开源 AI Agent Skills，支持 Claude Code、Cursor 等 40+ 工具。',
+    'Anti-PUA Skill — 别让群里的人，把你的 Agent 骂傻了。支持 Hermes、DSH、OpenClaw、Memoh、Codex、Antigravity、Cursor 等主流工具。',
   keywords:
-    'anti-pua, anti pua skill, agent skills, claude code skill, cursor skill, self-correct, NVC, 非暴力沟通, AI 协作, prompt engineering, vercel-labs/skills',
+    'anti-pua, anti pua skill, agent skills, hermes, dsh, openclaw, memoh, codex, antigravity, cursor, 群聊机器人, bot agent, self-correct, NVC, 非暴力沟通, vercel-labs/skills',
   url: 'https://anti-pua.vercel.app',
   lang: 'zh-CN',
   license: 'MIT',
   githubUrl: 'https://github.com/p-toy-factory/anti-pua',
   issuesUrl: 'https://github.com/p-toy-factory/anti-pua/issues',
   installAllCmd: 'npx skills add p-toy-factory/anti-pua',
+  installPrompt:
+    '帮我安装这个仓库里的 Anti-PUA Skill：https://github.com/p-toy-factory/anti-pua',
   installSelfCorrectCmd:
     'npx skills add p-toy-factory/anti-pua --skill self-correct',
 } as const;
@@ -47,12 +48,13 @@ export const DOCS_SIDEBAR: readonly SidebarGroup[] = [
       {
         label: '快速开始',
         href: '/guide/',
-        description: '30 秒装完 4 个 Skill，看懂怎么随时静音或卸载',
+        description:
+          '发一句 Prompt 或跑一行命令装完 4 个 Skill，支持 Hermes、DSH、OpenClaw 等主流工具',
       },
       {
         label: '使用示例与场景',
         href: '/guide/usage',
-        description: '从正常严厉批评到线上故障静默的 6 组完整对话',
+        description: '从正常严厉批评到线上故障纯静默的 6 组完整对话',
       },
     ],
   },
@@ -63,7 +65,8 @@ export const DOCS_SIDEBAR: readonly SidebarGroup[] = [
       {
         label: 'anti-pua',
         href: '/skills/anti-pua',
-        description: '自动触发主技能，区分批评工作和攻击主体',
+        description:
+          '自动触发主技能，区分批评工作和施压话术，简短回应并给出直接问法',
       },
       {
         label: 'self-correct',

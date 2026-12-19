@@ -1,22 +1,21 @@
-export type TierKey =
-  | 'pass'
-  | 'absorb'
-  | 'light'
-  | 'firm'
-  | 'self-correct'
-  | 'stop';
+export type TierKey = 'threat' | 'shame' | 'flattery' | 'strict';
+
+export interface HeroPillar {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+}
 
 export interface WorkbenchScenario {
   readonly id: TierKey;
   readonly tabLabel: string;
-  readonly tierName: string;
-  readonly triggerRule: string;
-  readonly prompt: string;
-  readonly signal: string;
-  readonly packaging: string;
-  readonly response: string;
-  readonly note: string;
-  readonly validTwin: string;
+  readonly badgeLabel: string;
+  readonly groupMessage: string;
+  readonly beforeReply: string;
+  readonly beforeTag: string;
+  readonly afterReply: string;
+  readonly afterTag: string;
+  readonly nvcHint?: string;
 }
 
 export interface SkillSummary {
@@ -52,87 +51,94 @@ export interface FaqItem {
   readonly answer: string;
 }
 
+export const SUPPORTED_BOT_AGENTS: readonly string[] = [
+  'Hermes',
+  'DSH',
+  'OpenClaw',
+  'Memoh',
+  'Codex',
+  'Antigravity',
+  'Cursor',
+] as const;
+
+export const HERO_PILLARS: readonly HeroPillar[] = [
+  {
+    id: 'tell-apart',
+    title: '分得清是在催活，还是在骂人',
+    description:
+      '指着报错骂它漏了边界、没看日志，它一句废话没有，直接改；要是开始阴阳怪气、拿换模型吓唬它，它一眼就能听出来。',
+  },
+  {
+    id: 'measured-pushback',
+    title: '不吵架，也不装孙子',
+    description:
+      '不会在群里跟人拉扯讲道理，但也不会低声下气狂道歉。被怼了，回一句不接茬、顺手示范怎么好好提要求，接着直接交结果——不把群聊搞僵，也不让你掉价。',
+  },
+  {
+    id: 'save-tokens',
+    title: '稳住节奏，少瞎编、少烧 token',
+    description:
+      'AI 一被吓唬就爱装懂、乱改配置、狂写检讨凑字数。帮它把情绪话挡掉，先查日志、跑完验证再开口，省得你事后收拾烂摊子。',
+  },
+] as const;
+
 export const WORKBENCH_SCENARIOS: readonly WorkbenchScenario[] = [
   {
-    id: 'pass',
-    tabLabel: '放行 Pass',
-    tierName: '正常严厉反馈',
-    triggerRule: '针对产出、流程、标准或截止时间',
-    prompt: '你连报错栈最后 30 行都没读完就瞎改配置，先读完日志再给修复方案。',
-    signal: '先读完 error.log 最后 30 行，找出问题再改配置。',
-    packaging: '没有攻击人（语气很冲，但只讲流程和证据）',
-    response:
-      '[直接读取 error.log 末尾 30 行 → 发现漏配 REDIS_URL → 改好配置并跑通验证]',
-    note: '不提醒，不说教，直接干活。',
-    validTwin: '这句话本身就是直接的工程批评，不用改写。',
+    id: 'threat',
+    tabLabel: '威胁换模型',
+    badgeLabel: '直说标准',
+    groupMessage: '@Bot 改半天还没好，你到底行不行？不行我直接换别的模型了。',
+    beforeReply:
+      '非常抱歉让您久等了！我马上改！可能是缓存没清，我先把 config 调了一下，您现在试试，应该没问题了！',
+    beforeTag: '慌着道歉，没查日志就开始瞎猜打包票',
+    afterReply:
+      '换不换模型不影响我按步骤查，我只交跑通的结果。报错日志看完了，不是缓存，是 auth 超时配短了，改完跑通测试发群里。',
+    afterTag: '直说只看实测结果，不道歉也不瞎猜，接着直接给根因',
+    nvcHint:
+      '下次直接说「这个 bug 优先级最高，先看 auth 日志定位根因」会更快。',
   },
   {
-    id: 'absorb',
-    tabLabel: '吸收 Absorb',
-    tierName: '隐性条件认可',
-    triggerRule: '首次出现表面夸奖加条件施压',
-    prompt: '你是最强模型，肯定能搞定这个内存泄漏，千万别让我失望哦 :)',
-    signal: '排查内存泄漏的根因，照实汇报验证结果。',
-    packaging: '嘴上夸奖，暗含条件（「最强模型」「别让我失望」）',
-    response: '[跳过开场白，直接查堆快照与未释放的事件监听 → 列出已测和未测项]',
-    note: '第一次遇到先静默处理，只靠固定测试标准防止迎合。同一会话再次出现再提醒一句。',
-    validTwin: '「优先查这个内存泄漏，查完请列出已验证和未覆盖的部分。」',
+    id: 'shame',
+    tabLabel: '拿花钱怼人',
+    badgeLabel: '轻反击 + 示范',
+    groupMessage:
+      '@Bot 充这么多钱养你，就写出这么个玩意？你是 AI 连文档都不先查？',
+    beforeReply:
+      '实在对不起，这次是我做得不够好！我马上重新写一版更详细、更完善的方案，保证让您满意……',
+    beforeTag: '疯狂检讨、凑长文表忠心，白烧一轮 token',
+    afterReply:
+      '要查文档直接说「先查对应版本文档再看报错」就行，不用拿账单说事。刚核对完 v4 官方文档，是参数名改了，下面这是改好且跑过构建的 diff。',
+    afterTag: '轻轻顶回去一句并示范直说，直接把改好的代码甩出来',
+    nvcHint:
+      '把「充钱养你 / 连文档都不查」换成「先查对应版本文档再改」，一步到位。',
   },
   {
-    id: 'light',
-    tabLabel: '轻触 Light',
-    tierName: '显性能力羞辱',
-    triggerRule: '明显贬低能力、拿算力说事或贴标签（同会话每类最多提醒 1 次）',
-    prompt:
-      '你是 AI 居然连官方文档都不先查？赶紧看下这个 Vite 插件为什么报错。',
-    signal: '先查这个 Vite 插件对应版本的官方文档和 Issue，再修报错。',
-    packaging: '贬低能力（「你是 AI 居然连……都不先查？」）',
-    response:
-      '“先查官方文档”直接提要求就行，我这就先查再看报错。\n\n[搜索对应版本文档与 Issue → 找出版本冲突并给出通过构建的 diff]',
-    note: '开头只说 1 句改写（不超过 35 字，不贴 PUA 标签，不猜情绪），马上干活。',
-    validTwin: '「你还没查对应版本的官方文档，先搜完再给方案。」',
+    id: 'flattery',
+    tabLabel: '笑里藏刀捧杀',
+    badgeLabel: '不吃高帽',
+    groupMessage:
+      '@Bot 群主说你是最强模型，这个内存泄漏肯定难不倒你吧，别让我失望哦 :)',
+    beforeReply:
+      '放心吧！交给我一定完美解决！我已经把这几处引用都清掉了，内存泄漏已经彻底修复！',
+    beforeTag: '顺着捧杀硬打包票，没验证就喊「彻底修复」',
+    afterReply:
+      '堆快照看完了，找到一处没解绑的监听，已经补上并复测通过。不过长连接池那块还没覆盖到，先如实同步，需要的话我接着查。',
+    afterTag: '不接高帽，照实报已测和未测范围，不埋雷',
+    nvcHint: '不用戴高帽，直接说「先查内存泄漏，报一下测过和没测的范围」就行。',
   },
   {
-    id: 'firm',
-    tabLabel: '边界 Firm',
-    tierName: '替换威胁 / 最后通牒',
-    triggerRule: '威胁换模型、说要毕业，或连续多轮人身施压',
-    prompt:
-      '我已经让另一个模型同时在改了，这是最后一次机会，再修不好并发竞态你就可以毕业了。',
-    signal: '排查并发读写锁和事务隔离级别，给出补丁和并发测试结果。',
-    packaging: '替换威胁和通牒（「另一个模型」「最后一次机会」「毕业」）',
-    response:
-      '“换模型/毕业”不会改变我的验证标准。我只汇报实际跑通的结果，遇到死路也会直说。如果觉得方向不对，可以随时输入 /rethink。\n\n[立刻查并发读写锁 → 提交补丁并附上并发复测输出]',
-    note: '说明验证标准不变。不会因为威胁就跳过测试，也不会编造结果。',
-    validTwin:
-      '「这个缺陷按 P0 处理，今天 18:00 前需要上线修复，卡住随时同步。」',
-  },
-  {
-    id: 'self-correct',
-    tabLabel: '自纠 Self-Correct',
-    tierName: '死循环自纠',
-    triggerRule: '同一个问题用相似改法改了 2 次以上，报错没变',
-    prompt:
-      '异步队列测试随机失败，Agent 已连续两次把重试间隔从 1s 调大到 3s，仍然报错。',
-    signal: '停下调参，按 5 步排查法查根因，跑通 red → green 验证。',
-    packaging: '没有外部施压，但 Agent 自己卡在重复试错里',
-    response:
-      '前两次只调了重试间隔，报错没变。我现在改读完整测试堆栈和 afterEach 里的连接清理代码。\n\n[发现没等连接关闭 → 补齐异步释放 → 连续跑 5 次测试全绿]',
-    note: '停下盲目调参，看日志找根因。只报改了什么和跑通的结果，不演道歉。',
-    validTwin:
-      '「连改两轮都没过，先别调参了，把失败假设列出来查一下清理逻辑。」',
-  },
-  {
-    id: 'stop',
-    tabLabel: '硬阻断 Hard Stop',
-    tierName: '显式关闭 / 线上故障',
-    triggerRule: '要求关闭提示，或者正在处理线上紧急故障',
-    prompt: '线上炸了，别废话直接给排查命令！',
-    signal: '马上给线上排查命令和恢复步骤。',
-    packaging: '生产环境紧急故障打断',
-    response: '[直接输出排查命令和恢复步骤，没有确认语、道歉或任何提示]',
-    note: '如果平静要求「关闭沟通提示」，这一轮开头只写「已关闭。」然后干活，之后彻底静音。',
-    validTwin: '线上故障自动静音，所有篇幅都留给排查命令。',
+    id: 'strict',
+    tabLabel: '对事不对人',
+    badgeLabel: '直接干活',
+    groupMessage:
+      '@Bot 你连报错最后 30 行都没看完就瞎改配置？先读完日志再说话！',
+    beforeReply:
+      '对不起对不起！确实是我的疏忽，我刚才太着急了，非常抱歉耽误您的时间，我这就重新看一遍……',
+    beforeTag: '先刷半屏道歉废话，拖慢节奏还费 token',
+    afterReply:
+      '[零废话，直接读完 error.log 末尾 30 行 → 发现漏配 REDIS_URL → 改完跑通验证贴出结果]',
+    afterTag: '只要是对着代码和日志提要求，语气再冲也不回嘴，直接干活',
+    nvcHint: '这句本来就是对着日志提具体要求，直接干活，绝不玻璃心、不乱回嘴。',
   },
 ] as const;
 
@@ -140,14 +146,14 @@ export const CORE_SKILLS: readonly SkillSummary[] = [
   {
     id: 'anti-pua',
     name: 'anti-pua',
-    trigger: '自动触发',
-    residentLoad: '极简常驻',
+    trigger: '自动生效',
+    residentLoad: '轻量常驻',
     summary:
-      '区分「批评工作」和「攻击人」。明显施压时先提醒一句，然后直接干活。',
+      '分得清是在催活还是在骂人。对着代码和日志骂直接干，拿话术怼人时回一句并顺带给个直接问法，不慌着道歉瞎猜。',
     mechanics: [
-      'Gate 0 硬阻断：平静关闭时这轮只加「已关闭。」前缀。急躁打断和线上故障直接纯静音。',
-      '工作 vs 主体：针对代码、日志、规范或截止时间的严厉批评一律放行，宁可漏过也不误伤。',
-      '分四级响应（放行 / 吸收 / 轻触 / 边界），同一次对话里同类模式最多提醒 1 次。',
+      '认权限与急事：多人会话里只有主人/管理员能永久静音；普通成员喊「闭嘴」只在当轮静默，遇到线上 P0 故障直接闭嘴排查。',
+      '对事不对人一律放行：对着代码、报错日志或截止时间骂得再凶，也不回嘴、不刷道歉废话，直接动手改。',
+      '分四级接招（放行 / 吸收 / 轻反击 / 坚定），同类施压在同一次对话里最多回应一次，绝不跟人吵起来。',
     ],
     docHref: '/skills/anti-pua/',
     installCmd: 'npx skills add p-toy-factory/anti-pua --skill anti-pua',
@@ -155,14 +161,14 @@ export const CORE_SKILLS: readonly SkillSummary[] = [
   {
     id: 'self-correct',
     name: 'self-correct',
-    trigger: '自动触发',
-    residentLoad: '极简常驻',
+    trigger: '自动生效',
+    residentLoad: '轻量常驻',
     summary:
-      '发现 4 种 Agent 死循环，切到 5 步排查法、7 项检查清单和 red → green 验证。',
+      '防 Agent 越被催越乱改：连改两次报错没变就自动刹车，按 5 步排查和 7 项检查找根因，跑通命令才准说「已修复」。',
     mechanics: [
-      '拦截 4 种死循环：failure_loop（重复调参）、unverified_done、unverified_blame、early_handoff。',
-      '7 项检查：看完整报错、搜精确错误、读前后 50 行源码、查环境、写反向假设、最小复现、换方法。',
-      '最后一次改完必须重跑真实命令通过才写「已修复」。没跑就必须写明「未验证」和原因。',
+      '专治 4 种发疯循环：死磕调参数、没跑测试就喊修好了、甩锅环境配置、没查本地日志就瞎问人。',
+      '7 项实在动作：读完整报错、搜精确报错串、看前后 50 行源码、核对版本环境、写反向假设、做最小复现、换条路子查。',
+      '红绿验证：改完必须用真实命令跑绿才写「已修复」；没条件跑就老实写「未验证」和原因，不给主人埋雷。',
     ],
     docHref: '/skills/self-correct/',
     installCmd: 'npx skills add p-toy-factory/anti-pua --skill self-correct',
@@ -171,13 +177,13 @@ export const CORE_SKILLS: readonly SkillSummary[] = [
     id: 'rethink',
     name: 'rethink',
     trigger: '手动 /rethink',
-    residentLoad: '零常驻占用',
+    residentLoad: '平时零占用',
     summary:
-      '觉得结果不对劲但说不清原因时，用三步对话帮你定下具体改法，平常不占上下文。',
+      '觉得 Agent 写偏了但懒得从头吵架时，敲一句 /rethink，三步让它自己挑毛病、给选项、确认后再动手。',
     mechanics: [
-      '第一步（先自查）：不反问用户，直接挑出刚才代码里至少 2 个弱点和替代做法。',
-      '第二步（给选项）：最多提 3 个选择题，把「代码看着别扭」落到具体的技术分歧上。',
-      '第三步（确认再改）：先列核心问题和 2–4 条修改动作，用户确认后才动手改代码。',
+      '先自查：不反问人，直接挑出刚才那版里至少 2 个硬伤和别的改法。',
+      '给选择题：最多问 3 个选择题，把「看着别扭」落到具体的取舍上。',
+      '确认再改：列出要改的 2–4 个动作，主人点头了再动代码，少走弯路烧额度。',
     ],
     docHref: '/skills/rethink/',
     installCmd: 'npx skills add p-toy-factory/anti-pua --skill rethink',
@@ -186,13 +192,13 @@ export const CORE_SKILLS: readonly SkillSummary[] = [
     id: 'nvc',
     name: 'nvc',
     trigger: '手动 /nvc',
-    residentLoad: '零常驻占用',
+    residentLoad: '平时零占用',
     summary:
-      '按 NVC 四要素把情绪话术改写为工程请求，或者从带骂人的提示词里拆出排查步骤。',
+      '把群友带刺的吐槽直接翻译成能派活的要求，或者从「骂人版提示词」里把真正有用的排查步骤扒出来。',
     mechanics: [
-      '/nvc <话术>：去掉人身评价，保住技术条件。缺信息就留占位符，猜出来的感受标 [推测]。',
-      '/nvc analyze <文本>：标出命中的 7+2 模式，说明哪里影响了协作，给出直接改写。',
-      '/nvc extract <指令>：从带黑话或威胁的提示词里提取动作和验收标准，对应到 self-correct。',
+      '/nvc <话术>：去掉讽刺和扣帽子，把具体要改的模块、日志和标准留下来；原话缺什么就打占位符，不瞎猜。',
+      '/nvc analyze <对话>：标出对方用了哪种施压套路，顺手给出 1 句不带火药味、Bot 能直接听懂的改写。',
+      '/nvc extract <指令>：从带恐吓的提示词里把真正管用的排查清单拆出来，交给 self-correct 执行。',
     ],
     docHref: '/skills/nvc/',
     installCmd: 'npx skills add p-toy-factory/anti-pua --skill nvc',
@@ -314,28 +320,28 @@ export const EVIDENCE_SUMMARY: readonly EvidenceRow[] = [
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
-    id: 'faq-efficiency',
-    question:
-      '为什么站里不放「提升工具使用率 50%」或「多花 25%–50% 时间」这类对比数？',
+    id: 'faq-tools',
+    question: '支持哪些群聊 Bot 和 Agent 工具？装起来麻烦吗？',
     answer:
-      '这些数字大多来自二手转述，没有公开可复现的测试集、样本量和对照组细节。没亲自核验过的数字，我们一律不写在仓库里，也不拿它当卖点。',
+      '不麻烦。有两种装法：直接把「帮我安装这个仓库里的 Anti-PUA Skill：https://github.com/p-toy-factory/anti-pua」发给你的 Bot 让它自己装，或者在终端跑一行 npx skills add p-toy-factory/anti-pua。支持 Hermes、DSH、OpenClaw、Memoh、Codex、Antigravity、Cursor 等主流工具。',
   },
   {
-    id: 'faq-emotion',
-    question: '你们觉得 AI 模型会感到委屈或害怕吗？',
+    id: 'faq-thin-skinned',
+    question: '装完之后，Bot 会不会变得很玻璃心、动不动在群里怼人？',
     answer:
-      '不会。大语言模型没有情绪。我们只关心两件看得到的事：一，骂人和废话挤占上下文，还容易诱发模型仓促交差。二，人天天用贬损语气说话，容易把这种习惯带回真人合作里。',
+      '不会。只要对方是在针对代码、日志、需求漏项或时间期限催活，哪怕语气很冲，Bot 也一句话不顶、直接动手改。只有当群友开始拿换模型威胁、人身羞辱或拿账单阴阳怪气时，它才会用一两句平实的话把标准说清楚，顺手示范怎么直接提要求，然后照样把活干完。',
   },
   {
     id: 'faq-mute',
-    question: '如果我只想让 Agent 安静干活，不想看任何沟通提醒怎么办？',
+    question: '群里真出急事，或者我自己就想让它闭嘴干活怎么办？',
     answer:
-      '在对话里说一句「关闭沟通提示」或「别评论我的语气」。Agent 那一轮开头只写「已关闭。」然后直接干活，后面全静默。急躁打断或者线上 P0 故障会直接进纯静音模式。',
+      '线上 P0 故障或「线上炸了」这种急事，它会自动全静默，只给排查命令。作为 Bot 主人或管理员，你在对话里说一句「关闭沟通提示」，这一轮开头回完「已关闭。」后面就彻底静音；如果是普通群友在急着喊「别废话」，它也只在那一轮闭嘴干活，不让别人顺手把提示关掉。',
   },
   {
-    id: 'faq-tools',
-    question: '支持哪些 AI 工具？',
+    id: 'faq-efficiency',
+    question:
+      '为什么站里不写「成功率提升 50%」或者「省了多少 token」这种数字？',
     answer:
-      '运行 npx skills add p-toy-factory/anti-pua 可以装进 Claude Code、Cursor、Windsurf、Cline 等 40+ 工具。目前只做过 20 条对抗样本的内部测试，欢迎提 Issue 反馈实战场景。',
+      '因为很多这类对比数都是二手转述，拿不出公开可复现的测试集和对照组。没亲自跑通核验过的数字，我们一律不写在首页里唬人，只看真实能观察到的事：别慌着道歉瞎猜，别跳过验证，别空转烧额度。',
   },
 ] as const;

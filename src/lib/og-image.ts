@@ -35,9 +35,9 @@ export const SECTION_LABELS: Record<string, string> = {
 const FONT_USER_AGENT = 'Mozilla/5.0';
 const BASE_FONTS_CSS_URL =
   'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;600';
-const HOME_HEADLINE = '对 AI 说清楚，比对 AI 施压更有效';
+const HOME_HEADLINE = '别让群里的人，把你的 Agent 骂傻了';
 const HOME_SUBTITLE =
-  '去掉骂人和威胁，把排查步骤留下来。支持 Claude Code、Cursor 等 40+ 工具。';
+  '支持 Hermes、DSH、OpenClaw、Memoh、Codex、Antigravity 等主流工具。被怼稳得住，不瞎编、少烧 token。';
 const HOME_BADGE = 'OPEN SOURCE · 4 AGENT SKILLS';
 const HOME_SKILLS = ['anti-pua', 'self-correct', 'rethink', 'nvc'] as const;
 const INSTALL_CMD = 'npx skills add p-toy-factory/anti-pua';

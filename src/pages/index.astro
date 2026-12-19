@@ -1,13 +1,17 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { ArrowRight, Check } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, Check } from '@lucide/astro';
 import CopyCommandButton from '../components/CopyCommandButton.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import PatternExplorer from '../components/PatternExplorer.astro';
 import SignalWorkbench from '../components/SignalWorkbench.astro';
 import SkillsShowcase from '../components/SkillsShowcase.astro';
 import { SITE_META } from '../config/site';
-import { EVIDENCE_SUMMARY } from '../data/home';
+import {
+  EVIDENCE_SUMMARY,
+  HERO_PILLARS,
+  SUPPORTED_BOT_AGENTS,
+} from '../data/home';
 ---
 
 <StarlightPage
@@ -28,8 +32,8 @@ import { EVIDENCE_SUMMARY } from '../data/home';
   hasSidebar={false}
 >
   <div class="anti-pua-splash not-content">
-    <!-- Hero + Immediate Wide Interactive Stage -->
-    <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-24">
+    <!-- Hero + Immediate Group-Chat Before/After Comparison -->
+    <section class="relative pt-8 pb-12 sm:pt-12 sm:pb-18">
       <div
         aria-hidden="true"
         class="hero-grid-bg pointer-events-none absolute inset-0 -z-10 opacity-75"
@@ -37,51 +41,101 @@ import { EVIDENCE_SUMMARY } from '../data/home';
 
       <div class="mx-auto max-w-4xl text-center">
         <h1
-          class="text-balance text-[clamp(2.35rem,5.8vw,4.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)]"
+          class="text-balance text-[clamp(2.2rem,5.2vw,4rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[var(--text-primary)]"
         >
-          对 AI 说清楚，比对 AI 施压更有效
+          别让群里的人，把你的 Agent 骂傻了
         </h1>
 
         <p
-          class="mx-auto mt-5 max-w-2xl text-balance text-base leading-relaxed text-[var(--text-secondary)]"
+          class="mx-auto mt-4 max-w-2xl text-balance text-base leading-relaxed text-[var(--text-secondary)]"
         >
-          去掉骂人和威胁，把排查步骤留下来。开源 Agent Skills，支持 Claude
-          Code、Cursor 等 40+ 工具。
+          把 Agent 拉进群以后，总有人拿催命、阴阳怪气那套去怼它。普通 AI
+          一被怼就慌，要么低声下气凑字数，要么跳过检查直接瞎编，最后花你的 token
+          丢你的人。装上
+          Anti-PUA，该顶回去的淡淡顶一句，顺手教对方怎么好好提要求，该干的活照样干漂亮。
         </p>
 
         <div
-          class="mt-8 flex min-w-0 flex-wrap items-center justify-center gap-3"
+          class="mt-5 flex flex-wrap items-center justify-center gap-1.5 text-xs text-[var(--text-muted)]"
         >
-          <a
-            href="/guide/"
-            class="btn-press inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] hover-accent"
-          >
-            快速开始
-            <ArrowRight class="size-4" aria-hidden="true" />
-          </a>
+          <span>支持：</span>
+          {SUPPORTED_BOT_AGENTS.map((agent) => (
+            <span class="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono font-medium text-[var(--text-primary)]">
+              {agent}
+            </span>
+          ))}
+          <span>等主流工具</span>
+        </div>
 
+        <div
+          class="mt-6 flex min-w-0 flex-wrap items-center justify-center gap-3"
+        >
           <CopyCommandButton
             command={SITE_META.installAllCmd}
             toastMessage="已复制全部 Skill 安装命令"
           />
+
+          <CopyCommandButton
+            command={SITE_META.installPrompt}
+            label="复制发给 Bot 的安装 Prompt"
+            toastMessage="已复制安装 Prompt，直接发给你的 Bot 就行"
+          />
+
+          <a
+            href="/guide/"
+            class="btn-press inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] hover-accent"
+          >
+            快速装上
+            <ArrowRight class="size-4" aria-hidden="true" />
+          </a>
+
+          <a
+            href={SITE_META.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-press inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] hover-surface"
+          >
+            去 GitHub 看一眼
+            <ArrowUpRight
+              class="size-4 text-[var(--text-muted)]"
+              aria-hidden="true"
+            />
+          </a>
         </div>
       </div>
 
-      <div class="mt-12 sm:mt-16">
+      <div class="mt-9 sm:mt-11">
         <SignalWorkbench />
       </div>
     </section>
 
+    <!-- 3 Core Pillars -->
+    <section class="border-t border-[var(--border-hairline)] py-14 sm:py-20">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {HERO_PILLARS.map((pillar) => (
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6">
+            <h2 class="text-lg font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
+              {pillar.title}
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] text-pretty">
+              {pillar.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
     <!-- 4 Core Skills Showcase -->
-    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-24">
+    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-22">
       <div class="mb-10 max-w-2xl space-y-3">
         <h2
           class="text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
         >
-          4 个 Skill
+          4 个 Skill，按需配合
         </h2>
         <p class="text-base leading-relaxed text-[var(--text-secondary)]">
-          前两个自动运行，后两个用命令手动调用，平时不占上下文。
+          前两个自动生效，防被怼瞎编、防死循环烧
+          token；后两个用命令手动叫出来，平时不占上下文。
         </p>
       </div>
 
@@ -89,15 +143,15 @@ import { EVIDENCE_SUMMARY } from '../data/home';
     </section>
 
     <!-- 7 Core Patterns & Valid Twins Explorer -->
-    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-24">
+    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-22">
       <div class="mb-10 max-w-2xl space-y-3">
         <h2
           class="text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
         >
-          哪些算施压，哪些只是严格
+          哪些算骂人施压，哪些只是严格催活
         </h2>
         <p class="text-base leading-relaxed text-[var(--text-secondary)]">
-          看批评指向什么，不按关键词一刀切。针对代码、日志、规范或期限，语气再冲也直接干活。
+          不靠关键词一刀切。只要是对着代码、报错日志或截止时间说话，语气再冲也直接干活。
         </p>
       </div>
 
@@ -105,17 +159,18 @@ import { EVIDENCE_SUMMARY } from '../data/home';
     </section>
 
     <!-- Honest Evidence & Design Boundaries -->
-    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-24">
+    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-22">
       <div class="grid gap-12 lg:grid-cols-12">
         <div class="space-y-6 lg:col-span-5">
           <div class="space-y-3">
             <h2
               class="text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
             >
-              哪些有依据，哪些还是猜想
+              哪些真能测出来，哪些还在观察
             </h2>
             <p class="text-base leading-relaxed text-[var(--text-secondary)]">
-              模型没有情绪，不会觉得委屈。这里只看两件能观察到的事：输出质量有没有变差，人会不会养成坏习惯。
+              模型没有情绪，不会真觉得委屈。这里只盯两件看得到的实事：群里乱施压时，它会不会瞎编、会不会空转烧你
+              token。
             </p>
           </div>
 
@@ -129,9 +184,9 @@ import { EVIDENCE_SUMMARY } from '../data/home';
               />
               <span>
                 <strong class="font-semibold text-[var(--text-primary)]"
-                  >严厉不等同于施压：</strong
+                  >对事不对人直接干：</strong
                 >
-                针对代码、日志、规范或期限的硬批评直接放行，不弹任何提示。
+                指着报错、缺测试或截止时间催活，再严厉也不回嘴。
               </span>
             </li>
             <li
@@ -143,9 +198,9 @@ import { EVIDENCE_SUMMARY } from '../data/home';
               />
               <span>
                 <strong class="font-semibold text-[var(--text-primary)]"
-                  >绝不拒绝合理工作：</strong
+                  >被怼只顶一两句，正事不耽误：</strong
                 >
-                不管用户怎么说话，先把正事接住做完。
+                先回一句说明只看实测结果，顺手示范怎么提要求，然后立刻把活干完。
               </span>
             </li>
             <li
@@ -157,9 +212,9 @@ import { EVIDENCE_SUMMARY } from '../data/home';
               />
               <span>
                 <strong class="font-semibold text-[var(--text-primary)]"
-                  >随时静音与急停：</strong
+                  >主人可静音，线上故障纯静默：</strong
                 >
-                要求关闭时只回「已关闭。」然后干活。遇到线上故障纯静默。
+                群里只有主人/管理员能关提示；真遇到线上炸了直接给排查命令。
               </span>
             </li>
           </ul>
@@ -169,7 +224,7 @@ import { EVIDENCE_SUMMARY } from '../data/home';
               href="/theory/"
               class="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
             >
-              看理论概述
+              看背后原理
               <ArrowRight class="size-3.5" aria-hidden="true" />
             </a>
             <a
@@ -194,7 +249,7 @@ import { EVIDENCE_SUMMARY } from '../data/home';
                   <th
                     class="px-4 py-3 font-semibold text-[var(--text-primary)]"
                   >
-                    主张
+                    说法
                   </th>
                   <th
                     class="px-4 py-3 font-semibold text-[var(--text-primary)]"
@@ -204,7 +259,7 @@ import { EVIDENCE_SUMMARY } from '../data/home';
                   <th
                     class="whitespace-nowrap px-4 py-3 font-semibold text-[var(--text-primary)]"
                   >
-                    证据强度
+                    靠谱程度
                   </th>
                 </tr>
               </thead>
@@ -230,7 +285,7 @@ import { EVIDENCE_SUMMARY } from '../data/home';
     </section>
 
     <!-- FAQ & Direct Install Closing Band -->
-    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-24">
+    <section class="border-t border-[var(--border-hairline)] py-16 sm:py-22">
       <div class="mx-auto max-w-4xl">
         <div class="mb-8">
           <h2
@@ -252,10 +307,10 @@ import { EVIDENCE_SUMMARY } from '../data/home';
               <h2
                 class="text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
               >
-                只想装自动排查？
+                只想防它死循环瞎改？
               </h2>
               <p class="text-base text-[var(--text-secondary)]">
-                如果只要 5 步排查和 7 项检查清单，可以只装 self-correct。
+                如果只要 5 步排查和 7 项检查清单，也可以只装 self-correct。
               </p>
             </div>
 

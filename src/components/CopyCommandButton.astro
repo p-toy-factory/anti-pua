@@ -3,6 +3,7 @@ import { Check, Copy } from '@lucide/astro';
 
 interface Props {
   command: string;
+  label?: string;
   toastMessage?: string;
   compact?: boolean;
   class?: string;
@@ -10,6 +11,7 @@ interface Props {
 
 const {
   command,
+  label,
   toastMessage = '已复制安装命令',
   compact = false,
   class: className = '',
@@ -20,10 +22,11 @@ const {
   type="button"
   data-copy-command={command}
   data-toast-message={toastMessage}
-  aria-label={`复制命令：${command}`}
-  class={`btn-press inline-flex max-w-full min-w-0 items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-left font-mono text-sm text-[var(--text-primary)] hover-surface cursor-pointer ${className}`}
+  title={command}
+  aria-label={`复制：${command}`}
+  class={`btn-press inline-flex max-w-full min-w-0 items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-left text-sm text-[var(--text-primary)] hover-surface cursor-pointer ${label ? 'font-medium' : 'font-mono'} ${className}`}
 >
-  <span class="min-w-0 truncate select-all">{command}</span>
+  <span class="min-w-0 truncate select-all">{label ?? command}</span>
   <span
     class="inline-flex shrink-0 items-center justify-center rounded-md bg-[var(--bg-subtle)] p-1 text-[var(--text-secondary)]"
   >
